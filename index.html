@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS: الألوان والخطوط وتصميم المواقع</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <h1>CSS: كيف نغيّر الألوان والخطوط ونصمّم المواقع</h1>
+      <p class="subtitle">بحث مبسّط عن أساسيات التنسيق في صفحات الويب</p>
+      <p class="author">إعداد الطالب: اكتب اسمك هنا &nbsp;|&nbsp; الفرقة الثانية</p>
+
+      <div class="controls">
+        <button id="welcomeBtn" class="btn btn-primary">اضغط لرسالة ترحيب</button>
+        <button id="themeBtn" class="btn">تغيير الوضع (فاتح / داكن)</button>
+        <button id="toggleCodeBtn" class="btn" aria-expanded="true" aria-controls="codeSection">إخفاء الأمثلة البرمجية</button>
+      </div>
+      <p id="welcomeMessage" class="welcome" role="status" aria-live="polite"></p>
+    </div>
+  </header>
+
+  <nav class="site-nav" aria-label="أقسام الصفحة">
+    <div class="container">
+      <a href="#intro">مقدمة</a>
+      <a href="#colors">الألوان</a>
+      <a href="#fonts">الخطوط</a>
+      <a href="#layout">تصميم الصفحة</a>
+      <a href="#playground">جرّب بنفسك</a>
+      <a href="#conclusion">الخاتمة</a>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <section id="intro" class="card">
+      <h2>ما هو CSS؟</h2>
+      <p>
+        CSS اختصار لـ Cascading Style Sheets أي «أوراق الأنماط المتتالية». إذا كانت لغة HTML هي هيكل الصفحة
+        (العناوين والفقرات والصور)، فإن CSS هي التي تحدّد شكل هذا الهيكل: ألوانه وخطوطه ومسافاته وطريقة ترتيبه على الشاشة.
+      </p>
+      <p>
+        تُكتب قاعدة CSS من ثلاثة أجزاء: <strong>المحدِّد</strong> الذي يختار العنصر، و<strong>الخاصية</strong> التي نريد تغييرها،
+        و<strong>القيمة</strong> الجديدة لها.
+      </p>
+      <figure class="code-figure">
+        <pre dir="ltr"><code>h1 {            /* المحدِّد */
+  color: navy;  /* الخاصية: القيمة */
+}</code></pre>
+      </figure>
+      <img class="illustration" src="images/css-palette.svg" alt="رسم يوضح أربعة ألوان متناسقة مع أكوادها السداسية">
+    </section>
+
+    <section id="colors" class="card">
+      <h2>أولاً: تغيير الألوان</h2>
+      <p>
+        نستخدم خاصية <code>color</code> للون النص، وخاصية <code>background-color</code> للون الخلفية،
+        وخاصية <code>border-color</code> للون الإطار. ويمكن كتابة اللون بأكثر من طريقة:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>طرق كتابة الألوان في CSS</caption>
+          <thead>
+            <tr>
+              <th scope="col">الطريقة</th>
+              <th scope="col">مثال</th>
+              <th scope="col">الشرح</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>اسم اللون</td>
+              <td dir="ltr"><code>tomato</code></td>
+              <td>أسهل طريقة، لكن عدد الأسماء محدود (حوالي 140 اسماً).</td>
+            </tr>
+            <tr>
+              <td>HEX</td>
+              <td dir="ltr"><code>#0b6e6e</code></td>
+              <td>ستة أرقام تمثل الأحمر والأخضر والأزرق بالنظام السداسي عشر.</td>
+            </tr>
+            <tr>
+              <td>RGB</td>
+              <td dir="ltr"><code>rgb(11, 110, 110)</code></td>
+              <td>ثلاث قيم من 0 إلى 255 للأحمر والأخضر والأزرق.</td>
+            </tr>
+            <tr>
+              <td>HSL</td>
+              <td dir="ltr"><code>hsl(180, 82%, 24%)</code></td>
+              <td>درجة اللون ثم التشبّع ثم السطوع، وهي الأسهل عند تفتيح اللون أو تغميقه.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>نصائح لاختيار الألوان</h3>
+      <ul>
+        <li>اختر لوناً أساسياً واحداً ولوناً مساعداً، ولا تزِد عن ذلك كثيراً.</li>
+        <li>تأكد من وضوح التباين بين لون النص ولون الخلفية حتى تسهل القراءة.</li>
+        <li>استخدم المتغيرات (<code>--main-color</code>) لتغيير ألوان الموقع كله من مكان واحد.</li>
+      </ul>
+
+      <div class="swatches" aria-label="أمثلة على لوحة ألوان">
+        <span class="swatch" style="background:#14213d; color:#fff;">#14213d</span>
+        <span class="swatch" style="background:#0b6e6e; color:#fff;">#0b6e6e</span>
+        <span class="swatch" style="background:#f2a541; color:#14213d;">#f2a541</span>
+        <span class="swatch" style="background:#eef3f7; color:#14213d;">#eef3f7</span>
+      </div>
+    </section>
+
+    <section id="fonts" class="card">
+      <h2>ثانياً: تغيير الخطوط والنصوص</h2>
+      <p>أهم الخصائص التي تتحكم في شكل النص:</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>خصائص النصوص الأساسية</caption>
+          <thead>
+            <tr>
+              <th scope="col">الخاصية</th>
+              <th scope="col">وظيفتها</th>
+              <th scope="col">مثال</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td dir="ltr"><code>font-family</code></td>
+              <td>نوع الخط، مع خطوط بديلة إذا لم يتوفر الأول.</td>
+              <td dir="ltr"><code>font-family: Cairo, sans-serif;</code></td>
+            </tr>
+            <tr>
+              <td dir="ltr"><code>font-size</code></td>
+              <td>حجم الخط.</td>
+              <td dir="ltr"><code>font-size: 18px;</code></td>
+            </tr>
+            <tr>
+              <td dir="ltr"><code>font-weight</code></td>
+              <td>سُمك الخط (عادي أو عريض).</td>
+              <td dir="ltr"><code>font-weight: 700;</code></td>
+            </tr>
+            <tr>
+              <td dir="ltr"><code>line-height</code></td>
+              <td>المسافة بين الأسطر.</td>
+              <td dir="ltr"><code>line-height: 1.8;</code></td>
+            </tr>
+            <tr>
+              <td dir="ltr"><code>text-align</code></td>
+              <td>محاذاة النص: يمين، يسار، وسط، ضبط.</td>
+              <td dir="ltr"><code>text-align: center;</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        ولاستخدام خط غير موجود على جهاز الزائر نربط الصفحة بخدمة مثل Google Fonts،
+        ثم نكتب اسم الخط في <code>font-family</code>. وفي هذه الصفحة استخدمنا خط Cairo للنصوص وخط Amiri للاقتباسات.
+      </p>
+      <blockquote>الخط الجيد لا يُلاحَظ؛ لأنه يجعل القراءة سهلة وممتعة.</blockquote>
+    </section>
+
+    <section id="layout" class="card">
+      <h2>ثالثاً: تصميم الصفحة وتنظيمها</h2>
+      <p>تصميم الموقع يعتمد على ثلاث أفكار أساسية:</p>
+
+      <div class="grid-3">
+        <article class="mini">
+          <h3>صندوق العنصر (Box Model)</h3>
+          <p>
+            كل عنصر في الصفحة صندوق له محتوى، ثم <code>padding</code> (مسافة داخلية)، ثم <code>border</code> (إطار)،
+            ثم <code>margin</code> (مسافة خارجية).
+          </p>
+        </article>
+        <article class="mini">
+          <h3>Flexbox و Grid</h3>
+          <p>
+            Flexbox يرتب العناصر في صف أو عمود، وGrid يرتبها في شبكة من الأعمدة والصفوف، وهما أساس تصميم المواقع الحديثة.
+          </p>
+        </article>
+        <article class="mini">
+          <h3>التصميم المتجاوب</h3>
+          <p>
+            باستخدام <code>@media</code> نجعل الصفحة تتغير حسب عرض الشاشة، فتظهر بشكل مناسب على الهاتف والحاسوب.
+          </p>
+        </article>
+      </div>
+
+      <div id="codeSection">
+        <h3>مثال برمجي</h3>
+        <figure class="code-figure">
+          <pre dir="ltr"><code>.card {
+  background: white;
+  padding: 24px;          /* مسافة داخلية */
+  margin-bottom: 20px;    /* مسافة خارجية */
+  border-radius: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 700px) {
+  .grid { grid-template-columns: 1fr; }
+}</code></pre>
+        </figure>
+      </div>
+    </section>
+
+    <section id="playground" class="card">
+      <h2>جرّب بنفسك</h2>
+      <p>غيّر اللون والخط والحجم وشاهد النتيجة مباشرة في المعاينة، وهي نفس الخصائص التي شرحناها أعلاه.</p>
+
+      <div class="playground">
+        <div class="playground-controls">
+          <label>لون النص
+            <input type="color" id="textColor" value="#14213d">
+          </label>
+          <label>لون الخلفية
+            <input type="color" id="bgColor" value="#ffffff">
+          </label>
+          <label>نوع الخط
+            <select id="fontSelect">
+              <option value="'Cairo', sans-serif">Cairo</option>
+              <option value="'Amiri', serif">Amiri</option>
+              <option value="Georgia, serif">Georgia</option>
+              <option value="'Courier New', monospace">Courier New</option>
+            </select>
+          </label>
+          <label>حجم الخط: <output id="sizeOut">22</output>px
+            <input type="range" id="sizeRange" min="14" max="48" value="22">
+          </label>
+        </div>
+
+        <div id="preview" class="preview">
+          هكذا يبدو النص بعد تطبيق التنسيق الذي اخترته.
+        </div>
+        <pre id="cssOutput" class="css-output" dir="ltr"></pre>
+      </div>
+    </section>
+
+    <section id="conclusion" class="card">
+      <h2>الخاتمة</h2>
+      <p>
+        تعلّمنا أن CSS تحوّل صفحة HTML البسيطة إلى صفحة منظمة وجميلة: بالألوان نعطي الموقع هويته، وبالخطوط نجعل المحتوى سهل القراءة،
+        وبالمسافات والشبكات نرتب العناصر ونجعلها مناسبة لكل الشاشات.
+      </p>
+      <h3>المراجع</h3>
+      <ul>
+        <li><a href="https://developer.mozilla.org/ar/docs/Web/CSS" target="_blank" rel="noopener">MDN Web Docs: CSS</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener">W3Schools: CSS Tutorial</a></li>
+        <li><a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>الفرقة الثانية — التكليف النهائي (Final Task) — تنسيق صفحة الويب وإضافة التفاعل</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
